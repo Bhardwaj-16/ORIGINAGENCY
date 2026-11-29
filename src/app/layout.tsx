@@ -14,9 +14,9 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://origin.dino.icu"),
-  title: "Origin Agency | Creator Discovery & Brand Partnerships",
+  title: "Origin Agency | Creator Marketplace & Brand Partnerships",
   description:
-    "Origin Agency connects pre-vetted YouTube and Instagram creators with brands for high-converting sponsorships and influencer campaigns. Part of the ORIGIN AI ecosystem.",
+    "Origin Agency connects pre-vetted YouTube and Instagram creators with brands for paid sponsorships and influencer campaigns. Part of the ORIGIN AI ecosystem.",
   keywords: [
     "Origin Agency",
     "Origin AI",
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "Dishant Singh & Bhardwaj Prasad Sutara" }],
   openGraph: {
-    title: "Origin Agency | Creator Discovery & Brand Partnerships",
+    title: "Origin Agency | Creator Marketplace & Brand Partnerships",
     description:
       "Curated, verified creator roster with 2K+ to 312K+ authentic subscribers and followers ready for brand collaborations.",
     url: "https://origin.dino.icu",
@@ -56,7 +56,7 @@ export default function RootLayout({
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
       </head>
       <body
-        className={`${inter.variable} ${jetbrainsMono.variable} font-sans bg-white text-slate-900 antialiased selection:bg-orange-100 selection:text-orange-900 min-h-screen`}
+        className={`${inter.variable} ${jetbrainsMono.variable} font-sans bg-[#EAEDED] text-[#0F1111] antialiased selection:bg-orange-200 selection:text-orange-950 min-h-screen`}
       >
         {children}
       </body>

@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #0f172a;
+  --background: #eaeded;
+  --foreground: #0f1111;
 }
 
 body {
@@ -10,19 +10,65 @@ body {
   color: var(--foreground);
 }
 
-.clean-card {
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
-  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+/* Crisp Amazon-style sharp-edged boxed panels */
+.market-box {
+  background-color: #ffffff;
+  border: 1px solid #d5d9d9;
+  border-radius: 3px;
 }
 
-.clean-card:hover {
-  border-color: #fdba74;
-  box-shadow: 0 12px 28px -8px rgba(234, 88, 12, 0.12);
+.market-box:hover {
+  border-color: #adb5bd;
 }
 
-.featured-card {
-  background: linear-gradient(180deg, #fff7ed 0%, #ffffff 42%);
-  border: 1.5px solid #fb923c;
-  box-shadow: 0 10px 25px -8px rgba(234, 88, 12, 0.16);
+.market-box-featured {
+  background-color: #ffffff;
+  border: 2px solid #c2410c;
+  border-radius: 3px;
+}
+
+.btn-orange {
+  background-color: #d97706;
+  background-image: linear-gradient(to bottom, #ea580c, #c2410c);
+  border: 1px solid #9a3412;
+  border-radius: 3px;
+  color: #ffffff;
+}
+
+.btn-orange:hover {
+  background-image: linear-gradient(to bottom, #c2410c, #9a3412);
+}
+
+.btn-amber {
+  background-color: #ffd814;
+  border: 1px solid #fcd200;
+  border-radius: 3px;
+  color: #0f1111;
+}
+
+.btn-amber:hover {
+  background-color: #f7ca00;
+}
+
+.btn-dark {
+  background-color: #232f3e;
+  border: 1px solid #131921;
+  border-radius: 3px;
+  color: #ffffff;
+}
+
+.btn-dark:hover {
+  background-color: #131921;
+}
+
+.btn-outline {
+  background-color: #ffffff;
+  border: 1px solid #888c8c;
+  border-radius: 3px;
+  color: #0f1111;
+}
+
+.btn-outline:hover {
+  background-color: #f7fafa;
+  border-color: #0f1111;
 }
