@@ -22,6 +22,32 @@ export interface Creator {
 
 export const VERIFIED_CREATORS: Creator[] = [
   {
+    id: 12,
+    title: "Mohomoddin Khan",
+    handle: "@MohomoddinKhan",
+    channel_url: "https://www.youtube.com/@MohomoddinKhan",
+    instagram_handle: "@i.am.mdk",
+    instagram_url: "https://www.instagram.com/i.am.mdk/",
+    category: "Entertainment & Podcast",
+    youtube_subs: 2000000,
+    youtube_label: "2.0M",
+    instagram_followers: 18000,
+    instagram_label: "18K",
+    total_reach: 2018000,
+    total_reach_label: "2.01M+",
+    top_platform: "YouTube",
+    status: "Accepted",
+    badge: "#1 Top Reach Creator",
+    description:
+      "Massive roasting, entertainment, and comedy podcast creator with over 2 Million+ YouTube subscribers and high-retention audio/video clips.",
+    collabPitches: [
+      "Dedicated YouTube Integrations",
+      "Podcast Segment Sponsorship",
+      "Consumer Tech, Apps & Gaming",
+    ],
+    avgViews: "150K - 800K+",
+  },
+  {
     id: 187,
     title: "Geet Singh Vlogs",
     handle: "@geetsinghvlogs",
@@ -37,7 +63,7 @@ export const VERIFIED_CREATORS: Creator[] = [
     total_reach_label: "318K+",
     top_platform: "Instagram",
     status: "Accepted",
-    badge: "#1 Combined Reach",
+    badge: "#1 Instagram Reach",
     description:
       "High-reach travel & lifestyle creator with a massive 312K+ Instagram community alongside active YouTube vlogging.",
     collabPitches: [
@@ -63,7 +89,7 @@ export const VERIFIED_CREATORS: Creator[] = [
     total_reach_label: "190.5K+",
     top_platform: "YouTube",
     status: "Accepted",
-    badge: "Top YouTube Reach",
+    badge: "Lifestyle Leader",
     description:
       "Established lifestyle, wellness, and daily routine creator with 185K+ loyal YouTube subscribers and strong family audience trust.",
     collabPitches: [
@@ -72,32 +98,6 @@ export const VERIFIED_CREATORS: Creator[] = [
       "Daily Routine Placements",
     ],
     avgViews: "45K - 95K",
-  },
-  {
-    id: 12,
-    title: "Mohomoddin Khan",
-    handle: "@MohomoddinKhan",
-    channel_url: "https://www.youtube.com/@MohomoddinKhan",
-    instagram_handle: "@i.am.mdk",
-    instagram_url: "https://www.instagram.com/i.am.mdk/",
-    category: "Entertainment & Podcast",
-    youtube_subs: 64400,
-    youtube_label: "64.4K",
-    instagram_followers: 18000,
-    instagram_label: "18K",
-    total_reach: 82400,
-    total_reach_label: "82.4K+",
-    top_platform: "YouTube",
-    status: "Accepted",
-    badge: "High Retention",
-    description:
-      "Conversational podcast creator and entertainer producing comedy podcasts and high-retention clips across YouTube and Instagram.",
-    collabPitches: [
-      "Podcast Segment Sponsorship",
-      "Audio & Consumer Tech",
-      "Cross-Platform Reels & Shorts",
-    ],
-    avgViews: "25K - 60K",
   },
   {
     id: 59,
