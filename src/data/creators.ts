@@ -251,6 +251,17 @@ export const TEAM_FOUNDERS = [
     linkLabel: "origin.dino.icu",
     linkUrl: "https://origin.dino.icu",
   },
+  {
+    name: "Vikas Singh",
+    role: "Founder & Legal & Finance Manager",
+    badge: "Founder",
+    accent: "orange",
+    bio: "Oversees commercial creator contracts, legal compliance, brand escrow agreements, and financial management for Origin Agency.",
+    phone: "",
+    email: "dishantsingh11223@gmail.com",
+    linkLabel: "",
+    linkUrl: "",
+  },
 ];
 
 export const TEAM_MEMBERS = [

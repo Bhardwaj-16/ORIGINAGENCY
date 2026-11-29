@@ -813,7 +813,7 @@ export default function HomePage() {
           </div>
 
           {/* Main Founders */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {TEAM_FOUNDERS.map((founder, idx) => (
               <div key={idx} className="market-box-featured p-6">
                 <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-[#E7E7E7]">
