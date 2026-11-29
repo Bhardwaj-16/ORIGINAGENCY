@@ -575,14 +575,14 @@ export default function HomePage() {
                       <div
                         style={{ width: `${Math.max(igPct, 1)}%` }}
                         className="h-full bg-[#C2410C]"
-                        title={`Instagram: ${creator.instagram_followers.toLocaleString()}`}
+                        title={`Instagram: ${creator.instagram_label}`}
                       />
                     )}
                     {ytPct > 0 && (
                       <div
                         style={{ width: `${Math.max(ytPct, 1)}%` }}
                         className="h-full bg-[#232F3E]"
-                        title={`YouTube: ${creator.youtube_subs.toLocaleString()}`}
+                        title={`YouTube: ${creator.youtube_label}`}
                       />
                     )}
                   </div>
