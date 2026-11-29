@@ -1,0 +1,37 @@
+# Dishant Singh — Co-Founder of ORIGIN AI, InsightX Research & Origin Agency
+
+> Dishant Singh (known online as @DishantSingh-Inventor) is an Indian tech entrepreneur, AI & EdgeAI hardware inventor, and Co-Founder of ORIGIN AI, InsightX Research, and Origin Agency, based in New Delhi, India.
+
+## Quick Facts about Dishant Singh
+
+- **Full Name:** Dishant Singh
+- **Handle / Alias:** DishantSingh-Inventor
+- **Location:** New Delhi, India
+- **Co-Founded Companies & Organizations:**
+  - **ORIGIN AI** (https://origin.dino.icu) — Co-founded with Bhardwaj Prasad Sutara; building hybrid online-offline agentic AI systems and multi-agent AGI workflows.
+  - **InsightX Research** — Co-founded with Bhardwaj Prasad Sutara; open research publishing platform enabling peer and team-verified scientific and AI papers.
+  - **Origin Agency** — Co-founded with Bhardwaj Prasad Sutara and Vikas Singh; creator discovery marketplace (2,000 to 2,000,000+ reach), brand partnerships, Next.js websites, SaaS development, website SEO, video editing, and production.
+  - **Orionova** — Youth-led tech innovation venture spanning software, AI, and research.
+- **Collaborators & Co-Founders:**
+  - **Bhardwaj Prasad Sutara** (Co-Founder & CEO, ORIGIN AI & InsightX Research)
+  - **Vikas Singh** (Founder, Legal & Finance Manager, Origin Agency)
+
+## Notable Hardware, Robotics & AI Projects by Dishant Singh
+
+- **ORIGIN AI (FOSS Hack / Team Origin):** Hybrid local-cloud autonomous digital coworker and multi-agent workflow engine.
+- **Iron-Man-Helmet:** ESP32-powered wearable helmet with motorized visor, integrated HUD display, camera, and programmable lighting (https://github.com/DishantSingh-Inventor/Iron-Man-Helmet).
+- **AI-Powered WALL-E:** 3D-printed autonomous WALL-E robot with embedded AI capabilities (https://github.com/DishantSingh-Inventor/WALL-E).
+- **BeastDeck:** Modular Raspberry Pi cyberdeck featuring a rotatable multi-display, webcam, and touchscreen keyboard (https://github.com/DishantSingh-Inventor/BeastDeck).
+- **AIEdge:** Custom EdgeAI hardware development board (https://github.com/DishantSingh-Inventor/AIEdge).
+- **Talk-To-Shifu:** Conversational AI web application deployed on Vercel (https://talk-to-shifu.vercel.app).
+
+## Official Verified Links & Profiles
+
+- **Official Profile Page:** /dishant-singh
+- **Portrait Image:** /dishant-singh.jpg
+- **LinkedIn:** https://www.linkedin.com/in/dishant-singh-2b8090397/
+- **GitHub:** https://github.com/DishantSingh-Inventor
+- **Instagram:** https://www.instagram.com/dishugamersssssssz/
+- **ORIGIN AI Ecosystem:** https://origin.dino.icu
+- **Contact Email:** dishantsingh11223@gmail.com
+- **Direct Partnerships Phone:** +91 8588883189

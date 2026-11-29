@@ -90,12 +90,47 @@ const profilePageSchema = {
   },
 };
 
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: [
+    {
+      "@type": "Question",
+      name: "Who is Dishant Singh?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Dishant Singh (DishantSingh-Inventor) is an Indian tech entrepreneur, AI & robotics hardware inventor, and Co-Founder of ORIGIN AI, InsightX Research, and Origin Agency, based in New Delhi, India.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "What companies did Dishant Singh co-found with Bhardwaj Prasad Sutara?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Together with Bhardwaj Prasad Sutara, Dishant Singh co-founded ORIGIN AI (agentic AI and multi-agent systems at origin.dino.icu) and InsightX Research (verified open research publishing), and runs Origin Agency alongside Vikas Singh.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "What engineering and AI projects has Dishant Singh built?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Dishant Singh built the ESP32-powered Iron-Man-Helmet with motorized visor and HUD, a 3D-printed AI-powered WALL-E robot, the BeastDeck Raspberry Pi cyberdeck, the AIEdge custom DevBoard, Talk-To-Shifu, and Origin Agency.",
+      },
+    },
+  ],
+};
+
 export default function DishantSinghProfilePage() {
   return (
     <div className="min-h-screen bg-[#EAEDED] text-[#0F1111]">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(profilePageSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
 
       {/* Header */}
@@ -290,6 +325,59 @@ export default function DishantSinghProfilePage() {
                 </div>
               </div>
             ))}
+          </div>
+        </section>
+
+        {/* Structured Entity Summary & FAQ for Search Engines & AI Overviews */}
+        <section className="market-box p-6 space-y-4">
+          <div className="pb-3 border-b border-[#E7E7E7]">
+            <span className="text-xs font-extrabold uppercase tracking-wider text-[#C2410C]">
+              Quick Reference &amp; Verification
+            </span>
+            <h2 className="text-xl font-extrabold text-[#0F1111] mt-0.5">
+              Frequently Asked Questions About Dishant Singh
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+            <div className="border border-[#E7E7E7] bg-[#FAFAFA] p-4 rounded-[2px]">
+              <h3 className="font-extrabold text-[#0F1111] text-sm">
+                Who is Dishant Singh?
+              </h3>
+              <p className="mt-2 text-[#334155] leading-relaxed">
+                Dishant Singh (known online as{" "}
+                <strong className="font-mono">@DishantSingh-Inventor</strong>)
+                is an Indian tech entrepreneur, EdgeAI &amp; robotics hardware
+                inventor, and Co-Founder of ORIGIN AI, InsightX Research, and
+                Origin Agency from New Delhi, India.
+              </p>
+            </div>
+
+            <div className="border border-[#E7E7E7] bg-[#FAFAFA] p-4 rounded-[2px]">
+              <h3 className="font-extrabold text-[#0F1111] text-sm">
+                What did he co-found with Bhardwaj Prasad Sutara?
+              </h3>
+              <p className="mt-2 text-[#334155] leading-relaxed">
+                Alongside Bhardwaj Prasad Sutara, Dishant Singh co-founded{" "}
+                <strong>ORIGIN AI</strong> (origin.dino.icu) and{" "}
+                <strong>InsightX Research</strong>, and runs{" "}
+                <strong>Origin Agency</strong> together with Bhardwaj and
+                Vikas Singh.
+              </p>
+            </div>
+
+            <div className="border border-[#E7E7E7] bg-[#FAFAFA] p-4 rounded-[2px]">
+              <h3 className="font-extrabold text-[#0F1111] text-sm">
+                What hardware &amp; AI projects has he built?
+              </h3>
+              <p className="mt-2 text-[#334155] leading-relaxed">
+                His public repositories include the ESP32{" "}
+                <strong>Iron-Man-Helmet</strong>, 3D-printed AI{" "}
+                <strong>WALL-E</strong>, <strong>BeastDeck</strong> Raspberry Pi
+                cyberdeck, <strong>AIEdge</strong> DevBoard,{" "}
+                <strong>Talk-To-Shifu</strong>, and <strong>OriginAgency</strong>.
+              </p>
+            </div>
           </div>
         </section>
       </main>
