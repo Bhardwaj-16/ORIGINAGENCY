@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState } from "react";
-import Link from "next/link";
 import {
   Users,
   Building2,
@@ -197,12 +196,6 @@ export default function HomePage() {
             <a href="#contact" className="text-gray-200 hover:text-[#FEBD69] transition">
               Team
             </a>
-            <Link
-              href="/dishant-singh"
-              className="text-[#FEBD69] font-bold hover:underline transition"
-            >
-              Dishant Singh (Founder)
-            </Link>
             <a
               href="https://origin.dino.icu"
               target="_blank"
@@ -875,26 +868,16 @@ export default function HomePage() {
                     </a>
                   )}
                   {founder.linkUrl && (
-                    founder.linkUrl.startsWith("/") ? (
-                      <Link
-                        href={founder.linkUrl}
-                        className="btn-dark px-3.5 py-2 text-xs font-bold inline-flex items-center gap-1.5"
-                      >
-                        <span>{founder.linkLabel}</span>
-                        <ArrowRight className="h-3 w-3 text-[#FEBD69]" />
-                      </Link>
-                    ) : (
-                      <a
-                        href={founder.linkUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="btn-dark px-3.5 py-2 text-xs font-bold inline-flex items-center gap-1.5"
-                      >
-                        <Globe2 className="h-3.5 w-3.5 text-[#FEBD69]" />
-                        <span>{founder.linkLabel}</span>
-                        <ExternalLink className="h-3 w-3" />
-                      </a>
-                    )
+                    <a
+                      href={founder.linkUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-dark px-3.5 py-2 text-xs font-bold inline-flex items-center gap-1.5"
+                    >
+                      <Globe2 className="h-3.5 w-3.5 text-[#FEBD69]" />
+                      <span>{founder.linkLabel}</span>
+                      <ExternalLink className="h-3 w-3" />
+                    </a>
                   )}
                   {founder.linkedinUrl && (
                     <a
