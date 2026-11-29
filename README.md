@@ -4,7 +4,7 @@ Official Next.js web application for Origin Agency — a creator marketplace, br
 
 ## Key Features
 
-- Verified Creator Roster sorted by combined YouTube and Instagram reach (strict >2,000 subscribers/followers floor)
+- Verified Creator Roster sorted by combined YouTube and Instagram reach (strict >2,000 to 2,000,000+ / 2 Million subscribers/followers floor)
 - Direct links to each creator's Instagram and YouTube profiles with strongest platform highlighted
 - Audience Data & Reach Comparison Graph comparing Instagram vs. YouTube reach
 - Brand Deals & Digital Production Services (Brand Deals, Website Making, SaaS Products, Website SEO, Video Editing, Video Shooting)

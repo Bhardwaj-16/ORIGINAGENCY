@@ -220,7 +220,7 @@ export default function HomePage() {
           <div className="lg:col-span-8 market-box p-6">
             <div className="inline-flex items-center gap-1.5 bg-[#FFF7ED] border border-[#FDBA74] px-2.5 py-1 text-xs font-bold text-[#9A3412] rounded-[2px] mb-3">
               <CheckCircle2 className="h-3.5 w-3.5 text-[#C2410C]" />
-              <span>VERIFIED CREATOR DIRECTORY &bull; 2,000+ TO 312,000+ FOLLOWERS</span>
+              <span>VERIFIED CREATOR DIRECTORY &bull; 2,000+ TO 2,000,000+ (2 MILLION) REACH</span>
             </div>
 
             <h1 className="text-2xl sm:text-4xl font-extrabold text-[#0F1111] tracking-tight leading-tight">

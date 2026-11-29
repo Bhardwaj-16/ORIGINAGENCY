@@ -32,7 +32,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Origin Agency | Creator Marketplace & Brand Partnerships",
     description:
-      "Curated, verified creator roster with 2K+ to 312K+ authentic subscribers and followers ready for brand collaborations.",
+      "Curated, verified creator roster with 2K+ to 2,000,000+ (2 Million) authentic subscribers and followers ready for brand collaborations.",
     url: "https://origin.dino.icu",
     siteName: "Origin Agency",
     locale: "en_US",
