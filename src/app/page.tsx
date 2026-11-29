@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Link from "next/link";
 import {
   Users,
   Building2,
@@ -196,6 +197,12 @@ export default function HomePage() {
             <a href="#contact" className="text-gray-200 hover:text-[#FEBD69] transition">
               Team
             </a>
+            <Link
+              href="/dishant-singh"
+              className="text-[#FEBD69] font-bold hover:underline transition"
+            >
+              Dishant Singh (Founder)
+            </Link>
             <a
               href="https://origin.dino.icu"
               target="_blank"
@@ -815,54 +822,116 @@ export default function HomePage() {
           {/* Main Founders */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {TEAM_FOUNDERS.map((founder, idx) => (
-              <div key={idx} className="market-box-featured p-6">
-                <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-[#E7E7E7]">
-                  <span
-                    className={`text-[11px] font-extrabold uppercase tracking-wider ${
-                      founder.accent === "orange"
-                        ? "text-[#C2410C]"
-                        : "text-[#007185]"
-                    }`}
-                  >
-                    {founder.role}
-                  </span>
-                  <span className="bg-[#C2410C] text-white px-2 py-0.5 text-[10px] font-bold uppercase rounded-[2px]">
-                    {founder.badge}
-                  </span>
+              <div key={idx} className="market-box-featured p-6 flex flex-col justify-between">
+                <div>
+                  <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-[#E7E7E7]">
+                    <span
+                      className={`text-[11px] font-extrabold uppercase tracking-wider ${
+                        founder.accent === "orange"
+                          ? "text-[#C2410C]"
+                          : "text-[#007185]"
+                      }`}
+                    >
+                      {founder.role}
+                    </span>
+                    <span className="bg-[#C2410C] text-white px-2 py-0.5 text-[10px] font-bold uppercase rounded-[2px] shrink-0">
+                      {founder.badge}
+                    </span>
+                  </div>
+
+                  <div className="mt-3 flex items-center gap-3.5">
+                    {founder.image && (
+                      <img
+                        src={founder.image}
+                        alt={`${founder.name} — ${founder.role}`}
+                        className="h-16 w-16 object-cover border border-[#C2410C] rounded-[2px] shrink-0"
+                      />
+                    )}
+                    <div>
+                      <h3 className="text-xl font-extrabold text-[#0F1111]">
+                        {founder.name}
+                      </h3>
+                      {founder.name === "Dishant Singh" && (
+                        <p className="text-[11px] font-mono text-[#007185] font-semibold">
+                          @DishantSingh-Inventor
+                        </p>
+                      )}
+                    </div>
+                  </div>
+
+                  <p className="mt-3 text-xs text-[#334155] leading-relaxed">
+                    {founder.bio}
+                  </p>
                 </div>
 
-                <h3 className="text-xl font-extrabold text-[#0F1111] mt-3">
-                  {founder.name}
-                </h3>
-                <p className="mt-2 text-xs text-[#334155] leading-relaxed">
-                  {founder.bio}
-                </p>
-
-                <div className="mt-4 pt-3 border-t border-[#E7E7E7] flex flex-wrap gap-2.5">
+                <div className="mt-4 pt-3 border-t border-[#E7E7E7] flex flex-wrap gap-2">
                   {founder.phone && (
                     <a
                       href={`tel:${founder.phone.replace(/\s+/g, "")}`}
-                      className="btn-orange px-4 py-2 text-xs font-bold inline-flex items-center gap-1.5"
+                      className="btn-orange px-3.5 py-2 text-xs font-bold inline-flex items-center gap-1.5"
                     >
                       <Phone className="h-3.5 w-3.5" />
                       <span>{founder.phone}</span>
                     </a>
                   )}
                   {founder.linkUrl && (
+                    founder.linkUrl.startsWith("/") ? (
+                      <Link
+                        href={founder.linkUrl}
+                        className="btn-dark px-3.5 py-2 text-xs font-bold inline-flex items-center gap-1.5"
+                      >
+                        <span>{founder.linkLabel}</span>
+                        <ArrowRight className="h-3 w-3 text-[#FEBD69]" />
+                      </Link>
+                    ) : (
+                      <a
+                        href={founder.linkUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="btn-dark px-3.5 py-2 text-xs font-bold inline-flex items-center gap-1.5"
+                      >
+                        <Globe2 className="h-3.5 w-3.5 text-[#FEBD69]" />
+                        <span>{founder.linkLabel}</span>
+                        <ExternalLink className="h-3 w-3" />
+                      </a>
+                    )
+                  )}
+                  {founder.linkedinUrl && (
                     <a
-                      href={founder.linkUrl}
+                      href={founder.linkedinUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="btn-dark px-4 py-2 text-xs font-bold inline-flex items-center gap-1.5"
+                      className="btn-outline px-3 py-2 text-xs font-bold inline-flex items-center gap-1 text-[#007185]"
                     >
-                      <Globe2 className="h-3.5 w-3.5 text-[#FEBD69]" />
-                      <span>{founder.linkLabel}</span>
+                      <span>LinkedIn</span>
+                      <ExternalLink className="h-3 w-3" />
+                    </a>
+                  )}
+                  {founder.githubUrl && (
+                    <a
+                      href={founder.githubUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-outline px-3 py-2 text-xs font-bold inline-flex items-center gap-1"
+                    >
+                      <span>GitHub</span>
+                      <ExternalLink className="h-3 w-3" />
+                    </a>
+                  )}
+                  {founder.instagramUrl && (
+                    <a
+                      href={founder.instagramUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-outline px-3 py-2 text-xs font-bold inline-flex items-center gap-1 text-[#C2410C]"
+                    >
+                      <span>Instagram</span>
                       <ExternalLink className="h-3 w-3" />
                     </a>
                   )}
                   <a
                     href={`mailto:${founder.email}`}
-                    className="btn-outline px-4 py-2 text-xs font-bold inline-flex items-center gap-1.5"
+                    className="btn-outline px-3 py-2 text-xs font-bold inline-flex items-center gap-1.5"
                   >
                     <Mail
                       className={`h-3.5 w-3.5 ${

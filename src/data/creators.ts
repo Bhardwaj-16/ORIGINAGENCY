@@ -231,36 +231,107 @@ export const AGENCY_SERVICES = [
 export const TEAM_FOUNDERS = [
   {
     name: "Dishant Singh",
-    role: "Founder & Creator Partnerships",
+    role: "Co-Founder — ORIGIN AI, InsightX Research & Origin Agency",
     badge: "Main Founder",
     accent: "orange",
-    bio: "Handles all brand inquiries, creator onboarding, rate card negotiations, and end-to-end campaign coordination.",
+    image: "/dishant-singh.jpg",
+    bio: "Indian tech entrepreneur, AI & robotics inventor (DishantSingh-Inventor), and Co-Founder of ORIGIN AI, InsightX Research, and Origin Agency. Leads brand partnerships, creator onboarding, and full-stack product delivery.",
     phone: "+91 8588883189",
     email: "dishantsingh11223@gmail.com",
-    linkLabel: "",
-    linkUrl: "",
+    linkLabel: "Full Profile",
+    linkUrl: "/dishant-singh",
+    linkedinUrl: "https://www.linkedin.com/in/dishant-singh-2b8090397/",
+    githubUrl: "https://github.com/DishantSingh-Inventor",
+    instagramUrl: "https://www.instagram.com/dishugamersssssssz/",
   },
   {
     name: "Bhardwaj Prasad Sutara",
-    role: "Founder & CEO, ORIGIN AI",
+    role: "Co-Founder & CEO — ORIGIN AI & InsightX Research",
     badge: "Main Founder",
     accent: "blue",
-    bio: "Leads ORIGIN AI systems, multi-agent automation, and creator discovery infrastructure.",
+    image: "",
+    bio: "Co-Founder of ORIGIN AI, InsightX Research, and Origin Agency. Leads agentic AI systems, multi-agent AGI architecture, and core developer infrastructure.",
     phone: "",
     email: "bhardwaj.14.mit@gmail.com",
     linkLabel: "origin.dino.icu",
     linkUrl: "https://origin.dino.icu",
+    linkedinUrl: "",
+    githubUrl: "",
+    instagramUrl: "",
   },
   {
     name: "Vikas Singh",
-    role: "Founder & Legal & Finance Manager",
+    role: "Founder — Legal & Finance Manager",
     badge: "Founder",
     accent: "orange",
+    image: "",
     bio: "Oversees commercial creator contracts, legal compliance, brand escrow agreements, and financial management for Origin Agency.",
     phone: "",
     email: "vikas8765singh@gmail.com",
     linkLabel: "",
     linkUrl: "",
+    linkedinUrl: "",
+    githubUrl: "",
+    instagramUrl: "",
+  },
+];
+
+export const DISHANT_PROJECTS = [
+  {
+    name: "ORIGIN AI",
+    role: "Co-Founder (with Bhardwaj Prasad Sutara)",
+    category: "Agentic AI & AGI Systems",
+    description:
+      "Hybrid online-offline agentic AI system and autonomous digital coworker designed to execute complex coding, research, and automation tasks autonomously.",
+    url: "https://origin.dino.icu",
+  },
+  {
+    name: "InsightX Research",
+    role: "Co-Founder (with Bhardwaj Prasad Sutara)",
+    category: "Open Research Platform",
+    description:
+      "Verified research publishing initiative empowering students, independent scientists, and young builders to publish and share peer-reviewed technical papers.",
+    url: "https://origin.dino.icu",
+  },
+  {
+    name: "Origin Agency",
+    role: "Co-Founder & Partnerships Lead",
+    category: "Creator Economy & Brand Deals",
+    description:
+      "Creator discovery marketplace and digital production agency connecting pre-vetted YouTube & Instagram creators (2K to 2M+ reach) with brands.",
+    url: "/",
+  },
+  {
+    name: "Iron-Man-Helmet",
+    role: "Creator & Hardware Inventor",
+    category: "Robotics & Embedded Systems",
+    description:
+      "ESP32-powered wearable Iron Man helmet engineered with a motorized visor, integrated HUD display, camera feed, and programmable lighting.",
+    url: "https://github.com/DishantSingh-Inventor/Iron-Man-Helmet",
+  },
+  {
+    name: "AI-Powered WALL-E",
+    role: "Creator & Hardware Inventor",
+    category: "AI Robotics",
+    description:
+      "3D-printed AI-powered autonomous WALL-E companion robot built with embedded intelligence and interactive controls.",
+    url: "https://github.com/DishantSingh-Inventor/WALL-E",
+  },
+  {
+    name: "BeastDeck & AIEdge",
+    role: "Creator & Hardware Architect",
+    category: "EdgeAI & Cyberdeck Hardware",
+    description:
+      "Custom Raspberry Pi multi-display cyberdeck with rotatable screen and touchscreen keyboard alongside a custom EdgeAI hardware development board.",
+    url: "https://github.com/DishantSingh-Inventor/BeastDeck",
+  },
+  {
+    name: "Talk-To-Shifu",
+    role: "Creator & Full-Stack Developer",
+    category: "Conversational AI Web App",
+    description:
+      "Interactive web-based AI mentorship application deployed on Vercel.",
+    url: "https://talk-to-shifu.vercel.app",
   },
 ];
 
@@ -290,24 +361,24 @@ export const ORIGIN_ECOSYSTEM = [
     name: "ORIGIN AI",
     tagline: "Autonomous Agentic AI Systems & Multi-Agent AGI",
     description:
-      "Building next-generation agentic models and multi-model collaboration systems that execute complex goals autonomously.",
+      "Co-founded by Bhardwaj Prasad Sutara & Dishant Singh — building proactive agentic models and multi-model AI collaboration systems.",
     url: "https://origin.dino.icu",
     badge: "Flagship AI Lab",
   },
   {
-    name: "ORIGIN Mini",
-    tagline: "Multi-AI Collaborative Workspace",
+    name: "InsightX Research",
+    tagline: "Team-Verified Scientific & Technical Publishing",
     description:
-      "Aggregating multiple state-of-the-art AI chatbots into one frictionless, high-speed workspace.",
+      "Research publishing venture co-founded by Bhardwaj Prasad Sutara & Dishant Singh enabling open scientific and AI research publication.",
     url: "https://origin.dino.icu",
-    badge: "Web Platform",
+    badge: "Research Initiative",
   },
   {
-    name: "Origin Agency",
-    tagline: "Creator Discovery & Sponsorship Management",
+    name: "ORIGIN Mini & Origin Agency",
+    tagline: "Multi-AI Workspace & Creator Economy Platform",
     description:
-      "Bridging brands with verified, high-engagement YouTube and Instagram creators across specialized verticals.",
+      "Combining ORIGIN Mini's multi-AI productivity suite with Origin Agency's verified YouTube & Instagram creator network.",
     url: "#roster",
-    badge: "Creator Network",
+    badge: "Ecosystem Products",
   },
 ];
