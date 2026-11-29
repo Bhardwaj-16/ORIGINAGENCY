@@ -228,6 +228,52 @@ export const AGENCY_SERVICES = [
   },
 ];
 
+export const TEAM_FOUNDERS = [
+  {
+    name: "Dishant Singh",
+    role: "Founder & Creator Partnerships",
+    badge: "Main Founder",
+    accent: "orange",
+    bio: "Handles all brand inquiries, creator onboarding, rate card negotiations, and end-to-end campaign coordination.",
+    phone: "+91 8588883189",
+    email: "dishantsingh11223@gmail.com",
+    linkLabel: "",
+    linkUrl: "",
+  },
+  {
+    name: "Bhardwaj Prasad Sutara",
+    role: "Founder & CEO, ORIGIN AI",
+    badge: "Main Founder",
+    accent: "blue",
+    bio: "Leads ORIGIN AI systems, multi-agent automation, and creator discovery infrastructure.",
+    phone: "",
+    email: "bhardwaj.14.mit@gmail.com",
+    linkLabel: "origin.dino.icu",
+    linkUrl: "https://origin.dino.icu",
+  },
+];
+
+export const TEAM_MEMBERS = [
+  {
+    name: "Avika",
+    role: "Video Editor",
+    specialty: "Reels, Shorts & YouTube Edits",
+    bio: "Crafts high-retention short-form and long-form video edits tailored for creator integrations and brand campaigns.",
+  },
+  {
+    name: "Adarsh Gussain",
+    role: "Video Editor",
+    specialty: "Post-Production & Pacing",
+    bio: "Handles commercial video cuts, motion pacing, and polished deliverables for creators and brand partners.",
+  },
+  {
+    name: "Atul Kumar Mishra",
+    role: "Digital Marketer & SEO Specialist",
+    specialty: "Website SEO & Growth Marketing",
+    bio: "Drives website SEO, search rankings, organic traffic acquisition, and digital marketing performance for clients.",
+  },
+];
+
 export const ORIGIN_ECOSYSTEM = [
   {
     name: "ORIGIN AI",

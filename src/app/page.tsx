@@ -19,6 +19,8 @@ import {
   VERIFIED_CREATORS,
   BRAND_CAMPAIGNS,
   AGENCY_SERVICES,
+  TEAM_FOUNDERS,
+  TEAM_MEMBERS,
   ORIGIN_ECOSYSTEM,
 } from "@/data/creators";
 
@@ -97,11 +99,13 @@ export default function HomePage() {
       {/* Primary Amazon-Style Dark Header */}
       <header className="bg-[#131921] text-white sticky top-0 z-50 border-b border-[#232F3E]">
         <div className="mx-auto flex max-w-[1400px] flex-wrap items-center justify-between gap-3 px-4 py-2.5">
-          {/* Brand Logo Box */}
+          {/* Brand Logo Box — Official Logo from origin.dino.icu */}
           <a href="#" className="flex items-center gap-2.5 border border-transparent hover:border-white/40 px-2 py-1 rounded-[2px]">
-            <div className="flex h-9 w-9 items-center justify-center bg-[#C2410C] text-white font-black text-base rounded-[2px]">
-              O
-            </div>
+            <img
+              src="/logo.png"
+              alt="ORIGIN Logo"
+              className="h-9 w-9 object-contain bg-white rounded-[2px] p-0.5"
+            />
             <div>
               <div className="flex items-center gap-1.5 leading-none">
                 <span className="text-lg font-extrabold tracking-tight text-white">
@@ -188,6 +192,9 @@ export default function HomePage() {
             </a>
             <a href="#ecosystem" className="text-gray-200 hover:text-[#FEBD69] transition">
               Other Projects
+            </a>
+            <a href="#contact" className="text-gray-200 hover:text-[#FEBD69] transition">
+              Team
             </a>
             <a
               href="https://origin.dino.icu"
@@ -791,86 +798,111 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* BOX 6: Direct Contact for Brand Deals, Collaborations & Services */}
+        {/* BOX 6: Team & Direct Contact for Brand Deals, Collaborations & Services */}
         <section id="contact" className="space-y-4">
           <div className="market-box p-4 sm:p-5">
             <span className="text-xs font-extrabold uppercase tracking-wider text-[#C2410C]">
-              Direct Contact Desk
+              Leadership, Team &amp; Direct Contact Desk
             </span>
             <h2 className="text-xl sm:text-2xl font-extrabold text-[#0F1111] mt-0.5">
-              Contact for Brand Deals, Collaborations, or Any Services We Provide
+              Our Team — Contact for Brand Deals, Collaborations &amp; Services
             </h2>
             <p className="text-xs sm:text-sm text-[#565959] mt-1">
               Reach out for creator sponsorships, brand deals (our main focus), website making, SaaS products, website SEO, video editing, or video shooting.
             </p>
           </div>
+
+          {/* Main Founders */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div className="market-box p-6">
-            <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#C2410C]">
-              Brand Calls &amp; Creator Onboarding
-            </span>
-            <h3 className="text-xl font-extrabold text-[#0F1111] mt-1">
-              Dishant Singh
-            </h3>
-            <p className="text-xs font-semibold text-[#565959]">
-              Founder &amp; Creator Partnerships — Origin Agency
-            </p>
-            <p className="mt-3 text-xs text-[#334155] leading-relaxed">
-              Handles all brand inquiries, rate card negotiations, and campaign
-              coordination.
-            </p>
-            <div className="mt-4 pt-3 border-t border-[#E7E7E7] flex flex-wrap gap-2.5">
-              <a
-                href="tel:+918588883189"
-                className="btn-orange px-4 py-2 text-xs font-bold inline-flex items-center gap-1.5"
-              >
-                <Phone className="h-3.5 w-3.5" />
-                <span>+91 8588883189</span>
-              </a>
-              <a
-                href="mailto:dishantsingh11223@gmail.com"
-                className="btn-outline px-4 py-2 text-xs font-bold inline-flex items-center gap-1.5"
-              >
-                <Mail className="h-3.5 w-3.5 text-[#C2410C]" />
-                <span>dishantsingh11223@gmail.com</span>
-              </a>
-            </div>
+            {TEAM_FOUNDERS.map((founder, idx) => (
+              <div key={idx} className="market-box-featured p-6">
+                <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-[#E7E7E7]">
+                  <span
+                    className={`text-[11px] font-extrabold uppercase tracking-wider ${
+                      founder.accent === "orange"
+                        ? "text-[#C2410C]"
+                        : "text-[#007185]"
+                    }`}
+                  >
+                    {founder.role}
+                  </span>
+                  <span className="bg-[#C2410C] text-white px-2 py-0.5 text-[10px] font-bold uppercase rounded-[2px]">
+                    {founder.badge}
+                  </span>
+                </div>
+
+                <h3 className="text-xl font-extrabold text-[#0F1111] mt-3">
+                  {founder.name}
+                </h3>
+                <p className="mt-2 text-xs text-[#334155] leading-relaxed">
+                  {founder.bio}
+                </p>
+
+                <div className="mt-4 pt-3 border-t border-[#E7E7E7] flex flex-wrap gap-2.5">
+                  {founder.phone && (
+                    <a
+                      href={`tel:${founder.phone.replace(/\s+/g, "")}`}
+                      className="btn-orange px-4 py-2 text-xs font-bold inline-flex items-center gap-1.5"
+                    >
+                      <Phone className="h-3.5 w-3.5" />
+                      <span>{founder.phone}</span>
+                    </a>
+                  )}
+                  {founder.linkUrl && (
+                    <a
+                      href={founder.linkUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-dark px-4 py-2 text-xs font-bold inline-flex items-center gap-1.5"
+                    >
+                      <Globe2 className="h-3.5 w-3.5 text-[#FEBD69]" />
+                      <span>{founder.linkLabel}</span>
+                      <ExternalLink className="h-3 w-3" />
+                    </a>
+                  )}
+                  <a
+                    href={`mailto:${founder.email}`}
+                    className="btn-outline px-4 py-2 text-xs font-bold inline-flex items-center gap-1.5"
+                  >
+                    <Mail
+                      className={`h-3.5 w-3.5 ${
+                        founder.accent === "orange"
+                          ? "text-[#C2410C]"
+                          : "text-[#007185]"
+                      }`}
+                    />
+                    <span>{founder.email}</span>
+                  </a>
+                </div>
+              </div>
+            ))}
           </div>
 
-          <div className="market-box p-6">
-            <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#007185]">
-              Technology &amp; ORIGIN AI
-            </span>
-            <h3 className="text-xl font-extrabold text-[#0F1111] mt-1">
-              Bhardwaj Prasad Sutara
-            </h3>
-            <p className="text-xs font-semibold text-[#565959]">
-              Founder &amp; CEO — ORIGIN AI
-            </p>
-            <p className="mt-3 text-xs text-[#334155] leading-relaxed">
-              Leads ORIGIN AI systems, multi-agent automation, and creator
-              discovery infrastructure.
-            </p>
-            <div className="mt-4 pt-3 border-t border-[#E7E7E7] flex flex-wrap gap-2.5">
-              <a
-                href="https://origin.dino.icu"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-dark px-4 py-2 text-xs font-bold inline-flex items-center gap-1.5"
-              >
-                <Globe2 className="h-3.5 w-3.5 text-[#FEBD69]" />
-                <span>origin.dino.icu</span>
-                <ExternalLink className="h-3 w-3" />
-              </a>
-              <a
-                href="mailto:bhardwaj.14.mit@gmail.com"
-                className="btn-outline px-4 py-2 text-xs font-bold inline-flex items-center gap-1.5"
-              >
-                <Mail className="h-3.5 w-3.5 text-[#007185]" />
-                <span>bhardwaj.14.mit@gmail.com</span>
-              </a>
-            </div>
-          </div>
+          {/* Core Team Members */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            {TEAM_MEMBERS.map((member, idx) => (
+              <div key={idx} className="market-box p-5 flex flex-col justify-between">
+                <div>
+                  <div className="flex items-center justify-between gap-2 pb-2 border-b border-[#E7E7E7]">
+                    <span className="bg-[#F0F2F2] border border-[#D5D9D9] px-2 py-0.5 text-[11px] font-bold text-[#0F1111] rounded-[2px]">
+                      {member.role}
+                    </span>
+                    <span className="text-[11px] font-bold text-[#007600]">
+                      Core Team
+                    </span>
+                  </div>
+                  <h3 className="text-lg font-extrabold text-[#0F1111] mt-3">
+                    {member.name}
+                  </h3>
+                  <p className="text-xs font-semibold text-[#C2410C] mt-0.5">
+                    {member.specialty}
+                  </p>
+                  <p className="mt-2.5 text-xs text-[#334155] leading-relaxed">
+                    {member.bio}
+                  </p>
+                </div>
+              </div>
+            ))}
           </div>
         </section>
       </main>
@@ -885,9 +917,11 @@ export default function HomePage() {
         </a>
         <div className="mx-auto max-w-[1400px] px-4 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-2.5">
-            <div className="h-6 w-6 bg-[#C2410C] text-white font-black flex items-center justify-center rounded-[2px]">
-              O
-            </div>
+            <img
+              src="/logo.png"
+              alt="ORIGIN Logo"
+              className="h-6 w-6 object-contain bg-white rounded-[2px] p-0.5"
+            />
             <span className="font-extrabold text-white">ORIGIN AGENCY</span>
             <span>&bull;</span>
             <span>Part of ORIGIN AI</span>
