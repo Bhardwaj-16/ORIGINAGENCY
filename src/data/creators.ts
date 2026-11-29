@@ -3,123 +3,163 @@ export interface Creator {
   title: string;
   handle: string;
   channel_url: string;
+  instagram_handle: string;
+  instagram_url: string;
   category: string;
-  subscribers: number;
-  subscriberLabel: string;
-  status: "Accepted" | "Onboarded" | "Exclusive Partner";
+  youtube_subs: number;
+  youtube_label: string;
+  instagram_followers: number;
+  instagram_label: string;
+  total_reach: number;
+  total_reach_label: string;
+  top_platform: "Instagram" | "YouTube";
+  status: "Accepted" | "Onboarded";
   badge: string;
   description: string;
   collabPitches: string[];
-  engagementRate: string;
   avgViews: string;
-  location: string;
-  verified: boolean;
 }
 
 export const VERIFIED_CREATORS: Creator[] = [
   {
+    id: 187,
+    title: "Geet Singh Vlogs",
+    handle: "@geetsinghvlogs",
+    channel_url: "https://www.youtube.com/@geetsinghvlogs",
+    instagram_handle: "@geetsingh00",
+    instagram_url: "https://www.instagram.com/geetsingh00/",
+    category: "Travel & Lifestyle",
+    youtube_subs: 6020,
+    youtube_label: "6.02K",
+    instagram_followers: 312000,
+    instagram_label: "312K",
+    total_reach: 318020,
+    total_reach_label: "318K+",
+    top_platform: "Instagram",
+    status: "Accepted",
+    badge: "#1 Combined Reach",
+    description:
+      "High-reach travel & lifestyle creator with a massive 312K+ Instagram community alongside active YouTube vlogging.",
+    collabPitches: [
+      "Instagram Reels & Stories",
+      "Travel & Lifestyle Brands",
+      "Destination & Gear Campaigns",
+    ],
+    avgViews: "15K - 80K+",
+  },
+  {
     id: 202,
-    title: "Gayatridas lifestyle🧿",
+    title: "Gayatridas lifestyle",
     handle: "@gayatridas9433",
     channel_url: "https://www.youtube.com/@gayatridas9433",
+    instagram_handle: "@gayataridas_pooja",
+    instagram_url: "https://www.instagram.com/gayataridas_pooja/",
     category: "Lifestyle & Wellness",
-    subscribers: 185000,
-    subscriberLabel: "185K+",
+    youtube_subs: 185000,
+    youtube_label: "185K",
+    instagram_followers: 5458,
+    instagram_label: "5.46K",
+    total_reach: 190458,
+    total_reach_label: "190.5K+",
+    top_platform: "YouTube",
     status: "Accepted",
-    badge: "Top Tier Talent",
-    description: "High-reach aesthetic lifestyle, fitness, daily routines, wellness, and healthy snacking vlogs with an authentic and dedicated family audience.",
-    collabPitches: ["Yoga Bar Integration", "Wellness & Healthy Snacking", "Daily Vlog Brand Placements"],
-    engagementRate: "6.8%",
+    badge: "Top YouTube Reach",
+    description:
+      "Established lifestyle, wellness, and daily routine creator with 185K+ loyal YouTube subscribers and strong family audience trust.",
+    collabPitches: [
+      "Dedicated YouTube Integrations",
+      "Wellness & Lifestyle Products",
+      "Daily Routine Placements",
+    ],
     avgViews: "45K - 95K",
-    location: "India",
-    verified: true,
   },
   {
     id: 12,
     title: "Mohomoddin Khan",
     handle: "@MohomoddinKhan",
     channel_url: "https://www.youtube.com/@MohomoddinKhan",
+    instagram_handle: "@i.am.mdk",
+    instagram_url: "https://www.instagram.com/i.am.mdk/",
     category: "Entertainment & Podcast",
-    subscribers: 64400,
-    subscriberLabel: "64.4K+",
+    youtube_subs: 64400,
+    youtube_label: "64.4K",
+    instagram_followers: 18000,
+    instagram_label: "18K",
+    total_reach: 82400,
+    total_reach_label: "82.4K+",
+    top_platform: "YouTube",
     status: "Accepted",
     badge: "High Retention",
-    description: "Conversational podcast creator and entertainer producing comedy podcasts, long-form discussions, and high-retention audio/video clips.",
-    collabPitches: ["Studio Microphones & Audio Tech", "Consumer Tech & Apps", "Podcast Segment Sponsorship"],
-    engagementRate: "8.2%",
+    description:
+      "Conversational podcast creator and entertainer producing comedy podcasts and high-retention clips across YouTube and Instagram.",
+    collabPitches: [
+      "Podcast Segment Sponsorship",
+      "Audio & Consumer Tech",
+      "Cross-Platform Reels & Shorts",
+    ],
     avgViews: "25K - 60K",
-    location: "India",
-    verified: true,
-  },
-  {
-    id: 187,
-    title: "Geet Singh Vlogs",
-    handle: "@geetsinghvlogs",
-    channel_url: "https://www.youtube.com/@geetsinghvlogs",
-    category: "Travel & Lifestyle",
-    subscribers: 6020,
-    subscriberLabel: "6.02K",
-    status: "Accepted",
-    badge: "Direct Contact / Active",
-    description: "Travel vlogs, scenic destination exploring, and road trips with hyper-focused travel enthusiast viewership.",
-    collabPitches: ["Travel Accessories & Gear", "Destination & Hospitality Brands", "Travel Bags & Action Cams"],
-    engagementRate: "9.4%",
-    avgViews: "4K - 12K",
-    location: "India",
-    verified: true,
   },
   {
     id: 59,
     title: "Skinsciencewithmuskan",
     handle: "@Skinsciencewith_muskan",
     channel_url: "https://www.youtube.com/@Skinsciencewith_muskan",
+    instagram_handle: "@skinsciencewith_muskan",
+    instagram_url: "https://www.instagram.com/skinsciencewith_muskan/",
     category: "Skin Care & Beauty",
-    subscribers: 3810,
-    subscriberLabel: "3.81K",
+    youtube_subs: 3810,
+    youtube_label: "3.81K",
+    instagram_followers: 8135,
+    instagram_label: "8.14K",
+    total_reach: 11945,
+    total_reach_label: "11.9K+",
+    top_platform: "Instagram",
     status: "Accepted",
     badge: "Ingredient Specialist",
-    description: "Science-backed skincare reviews, active ingredient breakdowns, dermat-friendly routines, and clean beauty product tests.",
-    collabPitches: ["Clean Beauty & Skincare", "Active Serums & Sunscreens", "Dermatology & Wellness"],
-    engagementRate: "11.1%",
-    avgViews: "3K - 8K",
-    location: "India",
-    verified: true,
+    description:
+      "Science-backed skincare reviews, active ingredient breakdowns, and clean beauty product demos led by an 8.1K+ Instagram audience.",
+    collabPitches: [
+      "Skincare & Clean Beauty Reels",
+      "Ingredient Deep-Dives",
+      "Product Launch Reviews",
+    ],
+    avgViews: "3K - 10K",
   },
   {
     id: 102,
     title: "workwithTabish",
     handle: "@workwithtabish",
     channel_url: "https://www.youtube.com/@workwithtabish",
+    instagram_handle: "@work_with_tabish",
+    instagram_url: "https://www.instagram.com/work_with_tabish/",
     category: "Finance & Web Tools",
-    subscribers: 3490,
-    subscriberLabel: "3.49K",
+    youtube_subs: 3490,
+    youtube_label: "3.49K",
+    instagram_followers: 319,
+    instagram_label: "319",
+    total_reach: 3809,
+    total_reach_label: "3.8K+",
+    top_platform: "YouTube",
     status: "Accepted",
-    badge: "Fast-Paced FinTech",
-    description: "Personal finance, website monetization, fintech software, and online earning tool reviews tailored for young entrepreneurs.",
-    collabPitches: ["FinTech & Investment Apps", "Productivity & AI Web Tools", "SaaS Platforms"],
-    engagementRate: "7.9%",
+    badge: "FinTech & SaaS",
+    description:
+      "Personal finance, fintech apps, and online productivity tool reviews tailored for young digital-first audiences.",
+    collabPitches: [
+      "FinTech & Investment Apps",
+      "SaaS & AI Web Tools",
+      "Dedicated Tutorials",
+    ],
     avgViews: "2.5K - 6K",
-    location: "India",
-    verified: true,
   },
 ];
 
 export const BRAND_CAMPAIGNS = [
   {
-    name: "YogaBar",
-    category: "Health & Nutrition",
-    type: "D2C Clean Nutrition",
-    deliverables: "Reels / Shorts & Dedicated Vlog Integrations",
-    status: "Active Collaboration Dialogue",
-    matchNiche: "Fitness, Wellness & Lifestyle",
-    budgetPerCreator: "₹10,000 - ₹35,000+",
-  },
-  {
     name: "Higgsfield AI",
     category: "Creative Generative AI",
     type: "AI Video Platform",
     deliverables: "Tutorials & Creative Video Showcases",
-    status: "Pipeline Partner",
+    status: "Active Pipeline",
     matchNiche: "AI, Tech & Video Editing",
     budgetPerCreator: "₹35,000 - ₹1,50,000",
   },
@@ -128,9 +168,18 @@ export const BRAND_CAMPAIGNS = [
     category: "Audio AI SaaS",
     type: "Voice AI & Dubbing",
     deliverables: "Product Walkthroughs & Multilingual Voice Demos",
-    status: "Pipeline Partner",
+    status: "Active Pipeline",
     matchNiche: "Podcasts, Tech & Entertainment",
     budgetPerCreator: "₹40,000 - ₹1,20,000",
+  },
+  {
+    name: "D2C Consumer Brands",
+    category: "Lifestyle, Travel & Skincare",
+    type: "Creator-Led Product Campaigns",
+    deliverables: "Instagram Reels, YouTube Shorts & Dedicated Integrations",
+    status: "Open for Briefs",
+    matchNiche: "Lifestyle, Travel & Skincare",
+    budgetPerCreator: "₹10,000 - ₹50,000+",
   },
 ];
 
@@ -138,22 +187,25 @@ export const ORIGIN_ECOSYSTEM = [
   {
     name: "ORIGIN AI",
     tagline: "Autonomous Agentic AI Systems & Multi-Agent AGI",
-    description: "Building next-generation agentic models and multi-model collaboration systems that execute complex goals autonomously.",
+    description:
+      "Building next-generation agentic models and multi-model collaboration systems that execute complex goals autonomously.",
     url: "https://origin.dino.icu",
     badge: "Flagship AI Lab",
   },
   {
     name: "ORIGIN Mini",
     tagline: "Multi-AI Collaborative Workspace",
-    description: "Aggregating multiple state-of-the-art AI chatbots into one frictionless, high-speed workspace.",
+    description:
+      "Aggregating multiple state-of-the-art AI chatbots into one frictionless, high-speed workspace.",
     url: "https://origin.dino.icu",
     badge: "Web Platform",
   },
   {
     name: "Origin Agency",
-    tagline: "High-Conversion Creator Discovery & Sponsorship Management",
-    description: "Bridging Tier-1 brands with verified, high-engagement Indian and global creators across 10 specialized verticals.",
-    url: "#",
-    badge: "Creator Network (Current)",
+    tagline: "Creator Discovery & Sponsorship Management",
+    description:
+      "Bridging brands with verified, high-engagement YouTube and Instagram creators across specialized verticals.",
+    url: "#roster",
+    badge: "Creator Network",
   },
 ];
