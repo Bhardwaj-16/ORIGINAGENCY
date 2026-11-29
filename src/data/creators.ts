@@ -258,7 +258,7 @@ export const TEAM_FOUNDERS = [
     accent: "orange",
     bio: "Oversees commercial creator contracts, legal compliance, brand escrow agreements, and financial management for Origin Agency.",
     phone: "",
-    email: "dishantsingh11223@gmail.com",
+    email: "vikas8765singh@gmail.com",
     linkLabel: "",
     linkUrl: "",
   },
