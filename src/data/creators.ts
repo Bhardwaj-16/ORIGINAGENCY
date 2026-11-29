@@ -239,7 +239,7 @@ export const TEAM_FOUNDERS = [
     phone: "+91 8588883189",
     email: "dishantsingh11223@gmail.com",
     linkLabel: "Portfolio",
-    linkUrl: "https://github.com/DishantSingh-Inventor/personal-portfolio",
+    linkUrl: "https://github.com/DishantSingh-Inventor/Portfolio",
     linkedinUrl: "https://www.linkedin.com/in/dishant-singh-2b8090397/",
     githubUrl: "https://github.com/DishantSingh-Inventor",
     instagramUrl: "https://www.instagram.com/dishugamersssssssz/",
