@@ -18,6 +18,7 @@ import {
 import {
   VERIFIED_CREATORS,
   BRAND_CAMPAIGNS,
+  AGENCY_SERVICES,
   ORIGIN_ECOSYSTEM,
 } from "@/data/creators";
 
@@ -161,11 +162,11 @@ export default function HomePage() {
             </a>
 
             <a
-              href="mailto:dishantsingh11223@gmail.com?subject=Brand%20Partnership%20Inquiry%20-%20Origin%20Agency"
+              href="#contact"
               className="btn-orange px-4 py-2 text-xs font-bold inline-flex items-center gap-1.5 shadow-xs"
             >
               <Mail className="h-3.5 w-3.5" />
-              <span>Book Talent</span>
+              <span>Contact Us</span>
             </a>
           </div>
         </div>
@@ -175,6 +176,9 @@ export default function HomePage() {
           <div className="mx-auto flex max-w-[1400px] items-center gap-5 overflow-x-auto px-4 py-2 whitespace-nowrap">
             <a href="#roster" className="font-bold text-white hover:text-[#FEBD69] transition">
               All Creators ({VERIFIED_CREATORS.length})
+            </a>
+            <a href="#services" className="text-gray-200 hover:text-[#FEBD69] transition">
+              Brand Deals &amp; Services
             </a>
             <a href="#analytics" className="text-gray-200 hover:text-[#FEBD69] transition">
               Reach &amp; Data Graph
@@ -427,17 +431,7 @@ export default function HomePage() {
                       </a>
                     </div>
 
-                    <a
-                      href={`mailto:dishantsingh11223@gmail.com?subject=Book%20${encodeURIComponent(
-                        creator.title
-                      )}%20for%20Brand%20Campaign`}
-                      className="btn-amber mt-2 w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-extrabold transition"
-                    >
-                      <span>Book {creator.title}</span>
-                      <ArrowRight className="h-3.5 w-3.5" />
-                    </a>
-
-                    {/* Description & Collab Tags BELOW Buttons */}
+                    {/* Description & Collab Tags BELOW Links */}
                     <p className="mt-3.5 pt-3 border-t border-[#E7E7E7] text-xs text-[#334155] leading-relaxed">
                       {creator.description}
                     </p>
@@ -592,7 +586,78 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* BOX 4: Brand Campaigns & Deliverables */}
+        {/* BOX 4: Brand Deals & Services We Provide */}
+        <section id="services" className="space-y-4">
+          <div className="market-box p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <span className="text-xs font-extrabold uppercase tracking-wider text-[#C2410C]">
+                What We Do &amp; Services Provided
+              </span>
+              <h2 className="text-xl sm:text-2xl font-extrabold text-[#0F1111] mt-0.5">
+                Brand Deals (Main Focus) &amp; Digital Production Services
+              </h2>
+            </div>
+            <a
+              href="#contact"
+              className="btn-orange px-4 py-2 text-xs font-bold inline-flex items-center gap-1.5"
+            >
+              <span>Contact for Deals or Services</span>
+              <ArrowRight className="h-3.5 w-3.5" />
+            </a>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {AGENCY_SERVICES.map((svc, idx) => (
+              <div
+                key={idx}
+                className={`p-5 flex flex-col justify-between ${
+                  svc.isPrimary ? "market-box-featured" : "market-box"
+                }`}
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-[#E7E7E7]">
+                    <span
+                      className={`px-2 py-0.5 text-[11px] font-bold rounded-[2px] ${
+                        svc.isPrimary
+                          ? "bg-[#C2410C] text-white"
+                          : "bg-[#F0F2F2] border border-[#D5D9D9] text-[#0F1111]"
+                      }`}
+                    >
+                      {svc.tag}
+                    </span>
+                    {svc.isPrimary && (
+                      <span className="text-[11px] font-extrabold text-[#007600]">
+                        ★ Core Specialty
+                      </span>
+                    )}
+                  </div>
+                  <h3 className="text-lg font-extrabold text-[#0F1111] mt-3">
+                    {svc.name}
+                  </h3>
+                  <p className="mt-2 text-xs text-[#334155] leading-relaxed">
+                    {svc.description}
+                  </p>
+                </div>
+
+                <div className="mt-4 pt-3 border-t border-[#E7E7E7]">
+                  <a
+                    href={`mailto:dishantsingh11223@gmail.com?subject=${encodeURIComponent(
+                      `Inquiry: ${svc.name} - Origin Agency`
+                    )}`}
+                    className={`w-full inline-flex items-center justify-center gap-1.5 py-2 text-xs font-bold ${
+                      svc.isPrimary ? "btn-orange" : "btn-outline"
+                    }`}
+                  >
+                    <span>Contact for {svc.name}</span>
+                    <ArrowRight className="h-3 w-3" />
+                  </a>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* BOX 5: Brand Campaigns & Deliverables */}
         <section id="campaigns" className="market-box p-5 sm:p-6">
           <div className="pb-4 border-b border-[#E7E7E7] mb-5">
             <div className="inline-flex items-center gap-1.5 text-xs font-bold text-[#007185] uppercase tracking-wider">
@@ -726,8 +791,20 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* BOX 6: Direct Contact & Leadership */}
-        <section id="contact" className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        {/* BOX 6: Direct Contact for Brand Deals, Collaborations & Services */}
+        <section id="contact" className="space-y-4">
+          <div className="market-box p-4 sm:p-5">
+            <span className="text-xs font-extrabold uppercase tracking-wider text-[#C2410C]">
+              Direct Contact Desk
+            </span>
+            <h2 className="text-xl sm:text-2xl font-extrabold text-[#0F1111] mt-0.5">
+              Contact for Brand Deals, Collaborations, or Any Services We Provide
+            </h2>
+            <p className="text-xs sm:text-sm text-[#565959] mt-1">
+              Reach out for creator sponsorships, brand deals (our main focus), website making, SaaS products, website SEO, video editing, or video shooting.
+            </p>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div className="market-box p-6">
             <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#C2410C]">
               Brand Calls &amp; Creator Onboarding
@@ -793,6 +870,7 @@ export default function HomePage() {
                 <span>bhardwaj.14.mit@gmail.com</span>
               </a>
             </div>
+          </div>
           </div>
         </section>
       </main>

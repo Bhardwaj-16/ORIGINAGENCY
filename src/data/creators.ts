@@ -183,6 +183,51 @@ export const BRAND_CAMPAIGNS = [
   },
 ];
 
+export const AGENCY_SERVICES = [
+  {
+    name: "Brand Deals & Creator Collaborations",
+    tag: "Main Focus",
+    isPrimary: true,
+    description:
+      "End-to-end influencer & creator sponsorships connecting brands with pre-vetted YouTube and Instagram creators (>2K+ to 312K+ reach).",
+  },
+  {
+    name: "Website Making",
+    tag: "Web Development",
+    isPrimary: false,
+    description:
+      "High-speed, conversion-focused websites, landing pages, and business portals built with modern frameworks like Next.js.",
+  },
+  {
+    name: "SaaS Products",
+    tag: "Software & AI",
+    isPrimary: false,
+    description:
+      "Custom SaaS web applications, automation tools, and AI-powered platforms engineered from concept to launch.",
+  },
+  {
+    name: "Website SEO",
+    tag: "Search Growth",
+    isPrimary: false,
+    description:
+      "Technical SEO, keyword optimization, and search ranking strategies to drive consistent organic traffic.",
+  },
+  {
+    name: "Video Editing",
+    tag: "Post-Production",
+    isPrimary: false,
+    description:
+      "High-retention editing for YouTube videos, Instagram Reels, YouTube Shorts, and commercial brand ads.",
+  },
+  {
+    name: "Video Shooting",
+    tag: "Production",
+    isPrimary: false,
+    description:
+      "Professional video production and shoots for brand commercials, product showcases, and creator content.",
+  },
+];
+
 export const ORIGIN_ECOSYSTEM = [
   {
     name: "ORIGIN AI",
