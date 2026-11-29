@@ -139,7 +139,7 @@ export default function HomePage() {
             />
             <a
               href="#roster"
-              className="flex items-center justify-center bg-[#FEBD69] hover:bg-[#F3A847] px-4 text-[#0F1111] rounded-r-[3px] transition"
+              className="flex items-center justify-center bg-[#C2410C] hover:bg-[#9A3412] px-4 text-white rounded-r-[3px] transition"
               title="Search Roster"
             >
               <Search className="h-4 w-4" />
@@ -308,9 +308,9 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* BOX 2: Creator Roster Section — Separate White Box per Creator */}
-        <section id="roster" className="market-box p-5 sm:p-6">
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-[#E7E7E7]">
+        {/* BOX 2: Creator Roster Section — Each Creator in Their Own Separate Box */}
+        <section id="roster" className="space-y-4">
+          <div className="market-box p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div>
               <h2 className="text-xl sm:text-2xl font-extrabold text-[#0F1111]">
                 Verified Creators (Sorted by Highest Total Reach)
@@ -340,8 +340,8 @@ export default function HomePage() {
             </div>
           </div>
 
-          {/* Product-Style Creator Grid */}
-          <div className="mt-5 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          {/* Product-Style Creator Grid — Distinct White Boxes on #EAEDED */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {filteredCreators.map((creator, index) => {
               const isTopCreator =
                 index === 0 && selectedCategory === "All" && !searchQuery;
