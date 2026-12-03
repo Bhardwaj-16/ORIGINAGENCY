@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import {
   Users,
   Building2,
@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 import {
   VERIFIED_CREATORS,
+  Creator,
   BRAND_CAMPAIGNS,
   AGENCY_SERVICES,
   TEAM_FOUNDERS,
@@ -58,17 +59,24 @@ const YoutubeIcon = ({ className = "h-3.5 w-3.5" }: { className?: string }) => (
 export default function HomePage() {
   const [selectedCategory, setSelectedCategory] = useState<string>("All");
   const [searchQuery, setSearchQuery] = useState<string>("");
+  const [customCreators, setCustomCreators] = useState<Creator[]>([]);
 
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem("origin_agency_custom_creators");
+      if (saved) setCustomCreators(JSON.parse(saved));
+    } catch {
+      // ignore storage errors
+    }
+  }, []);
+
+  const allCreators = [...VERIFIED_CREATORS, ...customCreators];
   const categories = [
     "All",
-    "Travel & Lifestyle",
-    "Lifestyle & Wellness",
-    "Entertainment & Podcast",
-    "Skin Care & Beauty",
-    "Finance & Web Tools",
+    ...Array.from(new Set(allCreators.map((c) => c.category))),
   ];
 
-  const sortedCreators = [...VERIFIED_CREATORS].sort(
+  const sortedCreators = [...allCreators].sort(
     (a, b) => b.total_reach - a.total_reach
   );
 
@@ -83,16 +91,16 @@ export default function HomePage() {
     return matchesCategory && matchesSearch;
   });
 
-  const totalYouTube = VERIFIED_CREATORS.reduce(
+  const totalYouTube = allCreators.reduce(
     (acc, c) => acc + c.youtube_subs,
     0
   );
-  const totalInstagram = VERIFIED_CREATORS.reduce(
+  const totalInstagram = allCreators.reduce(
     (acc, c) => acc + c.instagram_followers,
     0
   );
   const totalCombinedReach = totalYouTube + totalInstagram;
-  const maxReach = Math.max(...VERIFIED_CREATORS.map((c) => c.total_reach));
+  const maxReach = Math.max(...allCreators.map((c) => c.total_reach));
 
   return (
     <div className="min-h-screen bg-[#EAEDED] text-[#0F1111]">
