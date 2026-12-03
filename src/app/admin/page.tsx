@@ -38,6 +38,8 @@ export default function AdminPage() {
   const [statusMsg, setStatusMsg] = useState("");
   const [brandFilter, setBrandFilter] = useState<"All" | "Replied" | "Sent" | "Skipped">("All");
   const [brandSearch, setBrandSearch] = useState("");
+  const [creatorSearch, setCreatorSearch] = useState("");
+  const [repliedSearch, setRepliedSearch] = useState("");
 
   // Form state
   const [title, setTitle] = useState("");
@@ -201,6 +203,27 @@ export default function AdminPage() {
   const repliedCount = BRAND_OUTREACH_RECORDS.filter((b) => b.reply_status !== "No Reply Yet").length;
   const skippedCount = BRAND_OUTREACH_RECORDS.filter((b) => b.outreach_status !== "Sent").length;
 
+  const filteredCreators = allCreators.filter((c) => {
+    const q = creatorSearch.toLowerCase();
+    return (
+      !q ||
+      c.title.toLowerCase().includes(q) ||
+      c.handle.toLowerCase().includes(q) ||
+      c.category.toLowerCase().includes(q)
+    );
+  });
+
+  const filteredReplied = REPLIED_INTERESTED_CONTACTS.filter((c) => {
+    const q = repliedSearch.toLowerCase();
+    return (
+      !q ||
+      c.name.toLowerCase().includes(q) ||
+      c.email.toLowerCase().includes(q) ||
+      c.handle_or_category.toLowerCase().includes(q) ||
+      c.status.toLowerCase().includes(q)
+    );
+  });
+
   const filteredBrands = BRAND_OUTREACH_RECORDS.filter((b) => {
     const matchesTab =
       brandFilter === "All" ||
@@ -309,20 +332,6 @@ export default function AdminPage() {
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
-          <button
-            onClick={handleExportJson}
-            className="inline-flex items-center gap-2 bg-[#FFD814] hover:bg-[#F7CA00] text-[#131921] font-semibold text-xs px-4 py-2 cursor-pointer"
-          >
-            <Download className="h-3.5 w-3.5" />
-            Download All Creators JSON ({allCreators.length})
-          </button>
-          <button
-            onClick={handleExportAllBrandsJson}
-            className="inline-flex items-center gap-2 bg-white hover:bg-slate-100 text-[#131921] font-semibold text-xs px-4 py-2 cursor-pointer"
-          >
-            <Download className="h-3.5 w-3.5" />
-            Download Brands & Replies JSON ({BRAND_OUTREACH_RECORDS.length})
-          </button>
           <button
             onClick={handleLogout}
             className="inline-flex items-center gap-1.5 bg-[#232F3E] hover:bg-slate-700 text-white text-xs px-3 py-2 cursor-pointer"
@@ -459,16 +468,24 @@ export default function AdminPage() {
         </section>
 
         <section className="bg-white border border-slate-200 p-6">
-          <div className="flex items-center justify-between mb-4">
+          <div className="flex flex-wrap items-center justify-between gap-4 mb-4">
             <div className="flex items-center gap-2">
               <BarChart3 className="h-4 w-4 text-[#C2410C]" />
               <h2 className="text-base font-bold uppercase tracking-wide">
                 All Roster Creators ({allCreators.length})
               </h2>
             </div>
-            <span className="text-xs text-slate-500 flex items-center gap-1">
-              <Users className="h-3.5 w-3.5" /> Sorted by Total Reach
-            </span>
+            <div className="flex items-center gap-3">
+              <span className="text-xs text-slate-500 flex items-center gap-1">
+                <Users className="h-3.5 w-3.5" /> Sorted by Total Reach
+              </span>
+              <input
+                value={creatorSearch}
+                onChange={(e) => setCreatorSearch(e.target.value)}
+                placeholder="Search creator, handle, category..."
+                className="border border-slate-300 px-3 py-1.5 text-xs"
+              />
+            </div>
           </div>
 
           <div className="overflow-x-auto">
@@ -484,7 +501,7 @@ export default function AdminPage() {
                 </tr>
               </thead>
               <tbody>
-                {allCreators.map((c) => {
+                {filteredCreators.map((c) => {
                   const isCustom = customCreators.some((x) => x.id === c.id);
                   return (
                     <tr key={c.id} className="border-b border-slate-100">
@@ -518,6 +535,15 @@ export default function AdminPage() {
               </tbody>
             </table>
           </div>
+          <div className="mt-4 pt-4 border-t border-slate-100 flex justify-end">
+            <button
+              onClick={handleExportJson}
+              className="inline-flex items-center gap-2 bg-[#FFD814] hover:bg-[#F7CA00] text-[#131921] font-semibold text-xs px-4 py-2 cursor-pointer"
+            >
+              <Download className="h-3.5 w-3.5" />
+              Download All Creators JSON ({allCreators.length})
+            </button>
+          </div>
         </section>
 
         <section className="bg-white border border-slate-200 p-6">
@@ -530,13 +556,12 @@ export default function AdminPage() {
                 Teammates should check this list before sending outreach so we never double-email creators or brands who already replied.
               </p>
             </div>
-            <button
-              onClick={handleExportAllBrandsJson}
-              className="inline-flex items-center gap-2 bg-[#131921] hover:bg-[#232F3E] text-white font-semibold text-xs px-4 py-2 cursor-pointer"
-            >
-              <Download className="h-3.5 w-3.5" />
-              Download Brands & Replies JSON
-            </button>
+            <input
+              value={repliedSearch}
+              onChange={(e) => setRepliedSearch(e.target.value)}
+              placeholder="Search name, email, status..."
+              className="border border-slate-300 px-3 py-1.5 text-xs"
+            />
           </div>
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs border-collapse">
@@ -551,7 +576,7 @@ export default function AdminPage() {
                 </tr>
               </thead>
               <tbody>
-                {REPLIED_INTERESTED_CONTACTS.map((c) => (
+                {filteredReplied.map((c) => (
                   <tr key={c.email} className="border-b border-slate-100">
                     <td className="py-2 pr-3 font-semibold">{c.type}</td>
                     <td className="py-2 pr-3 font-semibold">{c.name}</td>
@@ -563,6 +588,15 @@ export default function AdminPage() {
                 ))}
               </tbody>
             </table>
+          </div>
+          <div className="mt-4 pt-4 border-t border-slate-100 flex justify-end">
+            <button
+              onClick={handleExportAllBrandsJson}
+              className="inline-flex items-center gap-2 bg-[#131921] hover:bg-[#232F3E] text-white font-semibold text-xs px-4 py-2 cursor-pointer"
+            >
+              <Download className="h-3.5 w-3.5" />
+              Download Brands & Replies JSON ({BRAND_OUTREACH_RECORDS.length})
+            </button>
           </div>
         </section>
 
@@ -638,6 +672,15 @@ export default function AdminPage() {
                 ))}
               </tbody>
             </table>
+          </div>
+          <div className="mt-4 pt-4 border-t border-slate-100 flex justify-end">
+            <button
+              onClick={handleExportAllBrandsJson}
+              className="inline-flex items-center gap-2 bg-[#131921] hover:bg-[#232F3E] text-white font-semibold text-xs px-4 py-2 cursor-pointer"
+            >
+              <Download className="h-3.5 w-3.5" />
+              Download Brands & Replies JSON ({BRAND_OUTREACH_RECORDS.length})
+            </button>
           </div>
         </section>
       </main>
