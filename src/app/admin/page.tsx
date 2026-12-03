@@ -177,30 +177,14 @@ export default function AdminPage() {
     URL.revokeObjectURL(url);
   }
 
-  function handleExportDoNotRemailJson() {
-    const payload = {
-      exported_at: new Date().toISOString(),
-      purpose: "Creators and Brands who already replied Interested/Yes — Do Not Re-Mail",
-      total_contacts: REPLIED_INTERESTED_CONTACTS.length,
-      contacts: REPLIED_INTERESTED_CONTACTS,
-    };
-    const blob = new Blob([JSON.stringify(payload, null, 2)], {
-      type: "application/json",
-    });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = "origin-agency-do-not-remail.json";
-    a.click();
-    URL.revokeObjectURL(url);
-  }
-
-  function handleExportBrandOutreachJson() {
+  function handleExportAllBrandsJson() {
     const payload = {
       exported_at: new Date().toISOString(),
       total_saved_brands: TOTAL_SAVED_BRANDS,
+      total_replied_and_interested: REPLIED_INTERESTED_CONTACTS.length,
       total_outreach_records: BRAND_OUTREACH_RECORDS.length,
-      records: BRAND_OUTREACH_RECORDS,
+      replied_and_interested: REPLIED_INTERESTED_CONTACTS,
+      brand_outreach_records: BRAND_OUTREACH_RECORDS,
     };
     const blob = new Blob([JSON.stringify(payload, null, 2)], {
       type: "application/json",
@@ -208,7 +192,7 @@ export default function AdminPage() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = "origin-agency-brand-outreach.json";
+    a.download = "origin-agency-brands-data.json";
     a.click();
     URL.revokeObjectURL(url);
   }
@@ -330,14 +314,14 @@ export default function AdminPage() {
             className="inline-flex items-center gap-2 bg-[#FFD814] hover:bg-[#F7CA00] text-[#131921] font-semibold text-xs px-4 py-2 cursor-pointer"
           >
             <Download className="h-3.5 w-3.5" />
-            Export Creators JSON ({allCreators.length})
+            Download All Creators JSON ({allCreators.length})
           </button>
           <button
-            onClick={handleExportBrandOutreachJson}
+            onClick={handleExportAllBrandsJson}
             className="inline-flex items-center gap-2 bg-white hover:bg-slate-100 text-[#131921] font-semibold text-xs px-4 py-2 cursor-pointer"
           >
             <Download className="h-3.5 w-3.5" />
-            Export Brand Outreach JSON ({BRAND_OUTREACH_RECORDS.length})
+            Download Brands & Replies JSON ({BRAND_OUTREACH_RECORDS.length})
           </button>
           <button
             onClick={handleLogout}
@@ -547,11 +531,11 @@ export default function AdminPage() {
               </p>
             </div>
             <button
-              onClick={handleExportDoNotRemailJson}
+              onClick={handleExportAllBrandsJson}
               className="inline-flex items-center gap-2 bg-[#131921] hover:bg-[#232F3E] text-white font-semibold text-xs px-4 py-2 cursor-pointer"
             >
               <Download className="h-3.5 w-3.5" />
-              Export Do-Not-Re-Mail JSON ({REPLIED_INTERESTED_CONTACTS.length})
+              Download Brands & Replies JSON
             </button>
           </div>
           <div className="overflow-x-auto">
