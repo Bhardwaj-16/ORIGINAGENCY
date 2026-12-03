@@ -15,7 +15,7 @@ import {
   CheckCircle2,
 } from "lucide-react";
 import { VERIFIED_CREATORS, Creator } from "@/data/creators";
-import { BRAND_OUTREACH_RECORDS, TOTAL_SAVED_BRANDS } from "@/data/brandOutreach";
+import { BRAND_OUTREACH_RECORDS, REPLIED_INTERESTED_CONTACTS, TOTAL_SAVED_BRANDS } from "@/data/brandOutreach";
 
 const STORAGE_KEY = "origin_agency_custom_creators";
 
@@ -173,6 +173,24 @@ export default function AdminPage() {
     const a = document.createElement("a");
     a.href = url;
     a.download = "origin-agency-creators.json";
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  function handleExportDoNotRemailJson() {
+    const payload = {
+      exported_at: new Date().toISOString(),
+      purpose: "Creators and Brands who already replied Interested/Yes — Do Not Re-Mail",
+      total_contacts: REPLIED_INTERESTED_CONTACTS.length,
+      contacts: REPLIED_INTERESTED_CONTACTS,
+    };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], {
+      type: "application/json",
+    });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "origin-agency-do-not-remail.json";
     a.click();
     URL.revokeObjectURL(url);
   }
@@ -513,6 +531,52 @@ export default function AdminPage() {
                     </tr>
                   );
                 })}
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section className="bg-white border border-slate-200 p-6">
+          <div className="flex flex-wrap items-center justify-between gap-4 mb-4">
+            <div>
+              <h2 className="text-base font-bold uppercase tracking-wide text-[#C2410C]">
+                Already Said Interested / Yes — Do Not Re-Mail ({REPLIED_INTERESTED_CONTACTS.length})
+              </h2>
+              <p className="text-xs text-slate-500">
+                Teammates should check this list before sending outreach so we never double-email creators or brands who already replied.
+              </p>
+            </div>
+            <button
+              onClick={handleExportDoNotRemailJson}
+              className="inline-flex items-center gap-2 bg-[#131921] hover:bg-[#232F3E] text-white font-semibold text-xs px-4 py-2 cursor-pointer"
+            >
+              <Download className="h-3.5 w-3.5" />
+              Export Do-Not-Re-Mail JSON ({REPLIED_INTERESTED_CONTACTS.length})
+            </button>
+          </div>
+          <div className="overflow-x-auto">
+            <table className="w-full text-left text-xs border-collapse">
+              <thead>
+                <tr className="border-b border-slate-200 uppercase text-slate-500">
+                  <th className="py-2 pr-3">Type</th>
+                  <th className="py-2 pr-3">Name</th>
+                  <th className="py-2 pr-3">Email</th>
+                  <th className="py-2 pr-3">Handle / Category</th>
+                  <th className="py-2 pr-3">Status</th>
+                  <th className="py-2">Note</th>
+                </tr>
+              </thead>
+              <tbody>
+                {REPLIED_INTERESTED_CONTACTS.map((c) => (
+                  <tr key={c.email} className="border-b border-slate-100">
+                    <td className="py-2 pr-3 font-semibold">{c.type}</td>
+                    <td className="py-2 pr-3 font-semibold">{c.name}</td>
+                    <td className="py-2 pr-3 font-mono text-slate-700">{c.email}</td>
+                    <td className="py-2 pr-3 text-slate-600">{c.handle_or_category}</td>
+                    <td className="py-2 pr-3 font-semibold text-emerald-700">{c.status}</td>
+                    <td className="py-2 text-slate-600">{c.note}</td>
+                  </tr>
+                ))}
               </tbody>
             </table>
           </div>
