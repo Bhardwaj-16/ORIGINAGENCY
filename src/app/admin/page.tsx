@@ -15,6 +15,7 @@ import {
   CheckCircle2,
 } from "lucide-react";
 import { VERIFIED_CREATORS, Creator } from "@/data/creators";
+import { BRAND_OUTREACH_RECORDS, TOTAL_SAVED_BRANDS } from "@/data/brandOutreach";
 
 const STORAGE_KEY = "origin_agency_custom_creators";
 
@@ -35,6 +36,8 @@ export default function AdminPage() {
 
   const [customCreators, setCustomCreators] = useState<Creator[]>([]);
   const [statusMsg, setStatusMsg] = useState("");
+  const [brandFilter, setBrandFilter] = useState<"All" | "Replied" | "Sent" | "Skipped">("All");
+  const [brandSearch, setBrandSearch] = useState("");
 
   // Form state
   const [title, setTitle] = useState("");
@@ -174,6 +177,44 @@ export default function AdminPage() {
     URL.revokeObjectURL(url);
   }
 
+  function handleExportBrandOutreachJson() {
+    const payload = {
+      exported_at: new Date().toISOString(),
+      total_saved_brands: TOTAL_SAVED_BRANDS,
+      total_outreach_records: BRAND_OUTREACH_RECORDS.length,
+      records: BRAND_OUTREACH_RECORDS,
+    };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], {
+      type: "application/json",
+    });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "origin-agency-brand-outreach.json";
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  const mailedCount = BRAND_OUTREACH_RECORDS.filter((b) => b.outreach_status === "Sent").length;
+  const repliedCount = BRAND_OUTREACH_RECORDS.filter((b) => b.reply_status !== "No Reply Yet").length;
+  const skippedCount = BRAND_OUTREACH_RECORDS.filter((b) => b.outreach_status !== "Sent").length;
+
+  const filteredBrands = BRAND_OUTREACH_RECORDS.filter((b) => {
+    const matchesTab =
+      brandFilter === "All" ||
+      (brandFilter === "Replied" && b.reply_status !== "No Reply Yet") ||
+      (brandFilter === "Sent" && b.outreach_status === "Sent") ||
+      (brandFilter === "Skipped" && b.outreach_status !== "Sent");
+    const q = brandSearch.toLowerCase();
+    const matchesSearch =
+      !q ||
+      b.name.toLowerCase().includes(q) ||
+      b.email.toLowerCase().includes(q) ||
+      b.category.toLowerCase().includes(q) ||
+      b.reply_status.toLowerCase().includes(q);
+    return matchesTab && matchesSearch;
+  });
+
   if (checking) {
     return (
       <div className="min-h-screen bg-[#131921] text-white flex items-center justify-center font-mono text-sm">
@@ -265,13 +306,20 @@ export default function AdminPage() {
           </h1>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-3">
           <button
             onClick={handleExportJson}
             className="inline-flex items-center gap-2 bg-[#FFD814] hover:bg-[#F7CA00] text-[#131921] font-semibold text-xs px-4 py-2 cursor-pointer"
           >
             <Download className="h-3.5 w-3.5" />
-            Export All Creators JSON ({allCreators.length})
+            Export Creators JSON ({allCreators.length})
+          </button>
+          <button
+            onClick={handleExportBrandOutreachJson}
+            className="inline-flex items-center gap-2 bg-white hover:bg-slate-100 text-[#131921] font-semibold text-xs px-4 py-2 cursor-pointer"
+          >
+            <Download className="h-3.5 w-3.5" />
+            Export Brand Outreach JSON ({BRAND_OUTREACH_RECORDS.length})
           </button>
           <button
             onClick={handleLogout}
@@ -465,6 +513,81 @@ export default function AdminPage() {
                     </tr>
                   );
                 })}
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section className="bg-white border border-slate-200 p-6">
+          <div className="flex flex-wrap items-center justify-between gap-4 mb-4">
+            <div>
+              <h2 className="text-base font-bold uppercase tracking-wide">
+                Brand Outreach & Replies Reference ({BRAND_OUTREACH_RECORDS.length})
+              </h2>
+              <p className="text-xs text-slate-500">
+                Saved Brands: {TOTAL_SAVED_BRANDS} | Mailed: {mailedCount} | Replied / Interested: {repliedCount} | Skipped (Invalid MX): {skippedCount}
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-2">
+              {(["All", "Replied", "Sent", "Skipped"] as const).map((tab) => (
+                <button
+                  key={tab}
+                  onClick={() => setBrandFilter(tab)}
+                  className={`px-3 py-1.5 text-xs font-semibold border cursor-pointer ${
+                    brandFilter === tab
+                      ? "bg-[#131921] text-white border-[#131921]"
+                      : "bg-white text-slate-700 border-slate-300"
+                  }`}
+                >
+                  {tab}
+                </button>
+              ))}
+              <input
+                value={brandSearch}
+                onChange={(e) => setBrandSearch(e.target.value)}
+                placeholder="Search brand, email, status..."
+                className="border border-slate-300 px-3 py-1.5 text-xs"
+              />
+            </div>
+          </div>
+
+          <div className="overflow-x-auto max-h-[480px] overflow-y-auto">
+            <table className="w-full text-left text-xs border-collapse">
+              <thead className="sticky top-0 bg-slate-50">
+                <tr className="border-b border-slate-200 uppercase text-slate-500">
+                  <th className="py-2 pr-3">Brand</th>
+                  <th className="py-2 pr-3">Email</th>
+                  <th className="py-2 pr-3">Outreach</th>
+                  <th className="py-2 pr-3">Reply Status</th>
+                  <th className="py-2">Notes</th>
+                </tr>
+              </thead>
+              <tbody>
+                {filteredBrands.map((b) => (
+                  <tr key={b.email} className="border-b border-slate-100">
+                    <td className="py-2 pr-3 font-semibold">{b.name}</td>
+                    <td className="py-2 pr-3 font-mono text-slate-600">{b.email}</td>
+                    <td className="py-2 pr-3">
+                      <span
+                        className={`px-2 py-0.5 font-semibold ${
+                          b.outreach_status === "Sent"
+                            ? "bg-emerald-50 text-emerald-700"
+                            : "bg-amber-50 text-amber-700"
+                        }`}
+                      >
+                        {b.outreach_status}
+                      </span>
+                    </td>
+                    <td className="py-2 pr-3 font-medium">
+                      {b.reply_status !== "No Reply Yet" ? (
+                        <span className="text-[#C2410C] font-semibold">{b.reply_status}</span>
+                      ) : (
+                        <span className="text-slate-400">No Reply Yet</span>
+                      )}
+                    </td>
+                    <td className="py-2 text-slate-600">{b.notes}</td>
+                  </tr>
+                ))}
               </tbody>
             </table>
           </div>
