@@ -9,6 +9,34 @@ export interface BrandOutreachRecord {
   notes: string;
 }
 
+export interface RepliedContact {
+  type: "Creator" | "Brand";
+  name: string;
+  email: string;
+  handle_or_category: string;
+  status: string;
+  note: string;
+}
+
+export const REPLIED_INTERESTED_CONTACTS: RepliedContact[] = [
+  { type: "Creator", name: "Mohomoddin Khan", email: "podcastkhans@gmail.com", handle_or_category: "@MohomoddinKhan (2.0M+ YT)", status: "Accepted / Yes", note: "Onboarded to Origin Agency roster" },
+  { type: "Creator", name: "Tech Counsel", email: "officialbeast19@gmail.com", handle_or_category: "@TechCounsel (464K+ YT)", status: "Accepted / Yes", note: "Replied interested; agency details sent" },
+  { type: "Creator", name: "Geet Singh Vlogs", email: "glowwithgeet@gmail.com", handle_or_category: "@geetsinghvlogs (318K+ reach)", status: "Accepted / Yes", note: "Shared WhatsApp: 8307312409" },
+  { type: "Creator", name: "Gayatridas lifestyle", email: "gayatridas977@gmail.com", handle_or_category: "@gayatridas9433 (190.5K+ reach)", status: "Accepted / Yes", note: "Interested in paid brand partnerships" },
+  { type: "Creator", name: "Crypto Lab", email: "collab@ytranker.net", handle_or_category: "@CryptoLabOfficial (78.8K+ YT)", status: "Accepted / Yes", note: "Open to paid campaigns; added to roster" },
+  { type: "Creator", name: "Fighter Nation Fitness", email: "businessteamask@gmail.com", handle_or_category: "@FighterNationFitness (33.5K+ YT)", status: "Accepted / Yes", note: "Replied interested; agency details sent" },
+  { type: "Creator", name: "Skinsciencewithmuskan", email: "kambojgeeta282@gmail.com", handle_or_category: "@Skinsciencewith_muskan (11.9K+ reach)", status: "Accepted / Yes", note: "Interested in skincare/beauty deals" },
+  { type: "Creator", name: "Annu Rai", email: "annurai457@gmail.com", handle_or_category: "@Beautybyannu (4.47K+ YT)", status: "Accepted / Yes", note: "Looking for brand deals" },
+  { type: "Creator", name: "workwithTabish", email: "tabishmakhdoom4@gmail.com", handle_or_category: "@workwithtabish (3.8K+ reach)", status: "Accepted / Yes", note: "Replied: Brands deal" },
+  { type: "Creator", name: "Kira", email: "kira@blutribe.space", handle_or_category: "@_yogawithkira (IG)", status: "Interested (WhatsApp)", note: "Manager Sneha shared WhatsApp: 7060880320" },
+  { type: "Creator", name: "Skin care with Jasmine", email: "jesenemagh807@gmail.com", handle_or_category: "@SkincarewithJasmine", status: "Interested", note: "Replied: Interested" },
+  { type: "Creator", name: "Rahul Jain", email: "rahul.surana66@gmail.com", handle_or_category: "@RahulJain-tv7nj", status: "Interested", note: "Open to brand collaborations" },
+  { type: "Creator", name: "Prerna Porwal", email: "porwalprerna082@gmail.com", handle_or_category: "@PrernaPorwal-o4b", status: "Interested", note: "Replied interested" },
+  { type: "Brand", name: "Pee Safe", email: "care@peesafe.com", handle_or_category: "Personal Hygiene", status: "Interested / Shared Internally", note: "Shared details internally for review" },
+  { type: "Brand", name: "Kreo", email: "help@kreo-tech.com", handle_or_category: "Gaming Peripherals", status: "Replied / Follow-up", note: "Kreo Support followed up" },
+  { type: "Brand", name: "Deconstruct", email: "wecare@thedeconstruct.in", handle_or_category: "Indie Skincare", status: "Alternate Channel (Instagram)", note: "Takes creator requests via Instagram" },
+];
+
 export const TOTAL_SAVED_BRANDS = 127;
 
 export const BRAND_OUTREACH_RECORDS: BrandOutreachRecord[] = [
